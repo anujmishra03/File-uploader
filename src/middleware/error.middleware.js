@@ -1,12 +1,18 @@
 const multer = require("multer");
 
+// const multer = require("multer");
+
 const errorHandler = (err, req, res, next) => {
-    console.error(err.stack);
+    if (process.env.NODE_ENV !== "test") {
+        console.error(err.stack);
+    }
 
     // If response has already started, pass error to Express
     if (res.headersSent) {
         return next(err);
     }
+
+    // Keep the rest of your existing error-handling code unchanged.
 
     let statusCode = err.statusCode || 500;
     let message = err.message || "Internal Server Error";
