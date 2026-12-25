@@ -8,6 +8,13 @@ const cloudinary = require("../config/cloudinary");
 const { Readable } = require("stream");
 const mongoose = require("mongoose");
 const asyncHandler = require("../utils/asyncHandler");
+const {
+    uploadFileLimiter,
+    listFilesLimiter,
+    fileDetailsLimiter,
+    downloadFileLimiter,
+    deleteFileLimiter
+} = require("../middleware/rateLimit.middleware");
 // Escape special regex characters in user search input
 const escapeRegex = (value) => {
     return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -18,6 +25,7 @@ const escapeRegex = (value) => {
 
 router.post(
     "/",
+    uploadFileLimiter,
     upload.single("file"),
     validateFile,
     asyncHandler(async (req, res) => {
@@ -104,6 +112,7 @@ router.post(
 
 router.get(
     "/",
+    listFilesLimiter,
     asyncHandler(async (req, res) => {
 
         // 1. Pagination
@@ -218,6 +227,7 @@ router.get("/test-error", (req, res, next) => {
 
 router.get(
     "/download/:id",
+    downloadFileLimiter,
     asyncHandler(async (req, res) => {
         const { id } = req.params;
 
@@ -249,6 +259,7 @@ router.get(
 
 router.get(
     "/:id",
+    fileDetailsLimiter,
     asyncHandler(async (req, res) => {
         const { id } = req.params;
 
@@ -283,6 +294,7 @@ router.get(
 
 router.delete(
     "/:id",
+    deleteFileLimiter,
     asyncHandler(async (req, res) => {
         const { id } = req.params;
 

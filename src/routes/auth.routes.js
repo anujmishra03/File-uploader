@@ -3,12 +3,17 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const asyncHandler = require("../utils/asyncHandler");
+const {
+    loginLimiter,
+    registerLimiter
+} = require("../middleware/rateLimit.middleware");
 
 const router = express.Router();
 
 // POST /api/auth/register
 router.post(
     "/register",
+    registerLimiter,
     asyncHandler(async (req, res) => {
         const { name, email, password } = req.body;
 
@@ -66,6 +71,7 @@ const jwt = require("jsonwebtoken");
 // POST /api/auth/login
 router.post(
     "/login",
+    loginLimiter,
     asyncHandler(async (req, res) => {
         const { email, password } = req.body;
 
