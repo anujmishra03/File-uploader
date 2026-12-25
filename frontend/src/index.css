@@ -3,30 +3,118 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --color-canvas: 246 245 242;         /* #F6F5F2 warm off-white */
+    --color-surface: 255 255 255;        /* #FFFFFF clean white */
+    --color-surface-subtle: 241 240 236; /* #F1F0EC subtle warm tint */
+    --color-line: 230 227 220;           /* #E6E3DC soft neutral border */
+    --color-line-strong: 214 210 201;    /* #D6D2C9 crisp border */
+    --color-ink: 17 19 24;               /* #111318 dark charcoal */
+    --color-ink-secondary: 84 91 106;    /* #545B6A slate grey */
+    --color-ink-muted: 126 133 148;      /* #7E8594 muted meta */
+    --color-accent: 79 70 229;           /* #4F46E5 muted indigo */
+    --color-accent-hover: 67 56 202;     /* #4338CA */
+
+    --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 1px 3px rgba(17, 19, 24, 0.03);
+    --shadow-elevated: 0 12px 32px -12px rgba(17, 19, 24, 0.14), 0 2px 6px rgba(17, 19, 24, 0.04);
+    --shadow-panel: 0 24px 60px -20px rgba(17, 19, 24, 0.18);
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-canvas: 9 11 16;             /* #090B10 deep obsidian navy */
+    --color-surface: 15 19 27;           /* #0F131B refined dark panel */
+    --color-surface-subtle: 21 26 36;    /* #151A24 subtle hover surface */
+    --color-line: 34 41 56;              /* #222938 hairline muted border */
+    --color-line-strong: 49 58 78;       /* #313A4E crisp border */
+    --color-ink: 244 246 250;            /* #F4F6FA crisp white */
+    --color-ink-secondary: 152 162 179;  /* #98A2B3 soft grey */
+    --color-ink-muted: 102 112 133;      /* #667085 muted meta */
+    --color-accent: 99 102 241;          /* #6366F1 restrained violet-blue */
+    --color-accent-hover: 129 140 248;   /* #818CF8 */
+
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 4px 16px -8px rgba(0, 0, 0, 0.55);
+    --shadow-elevated: 0 16px 40px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-panel: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
+    background-color: rgb(var(--color-canvas));
   }
 
   body {
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink));
     font-feature-settings: 'cv11', 'ss01';
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  /* Smooth theme transitions on surfaces & borders */
+  .theme-transition,
+  .card-base,
+  .input-base {
+    transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
   }
 }
 
 @layer components {
   .input-base {
-    @apply block w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+    @apply block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted;
   }
 
   .card-base {
-    @apply rounded-xl border border-slate-200/90 bg-white shadow-card;
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+
+  .stat-card {
+    @apply card-base relative overflow-hidden p-5 transition-all duration-200 hover:border-line-strong;
+  }
+
+  /* Mask utility so the 3D anime mascot fades smoothly behind dashboard content */
+  .mascot-mask {
+    -webkit-mask-image: radial-gradient(ellipse 72% 78% at 62% 48%, black 32%, transparent 96%);
+    mask-image: radial-gradient(ellipse 72% 78% at 62% 48%, black 32%, transparent 96%);
+  }
+
+  .mascot-hero-mask {
+    -webkit-mask-image: linear-gradient(to left, black 42%, transparent 98%), linear-gradient(to bottom, black 66%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to left, black 42%, transparent 98%), linear-gradient(to bottom, black 66%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .ambient-grid {
+    background-image: linear-gradient(to right, rgb(var(--color-line) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--color-line) / 0.4) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 
-/* Subtle custom scrollbar for file tables and sidebars */
+/* Subtle stagger delays for entrance motion */
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 90ms; }
+.stagger-3 { animation-delay: 140ms; }
+.stagger-4 { animation-delay: 190ms; }
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Refined scrollbar for tables and sidebars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -35,9 +123,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgb(var(--color-line-strong));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgb(var(--color-ink-muted));
 }

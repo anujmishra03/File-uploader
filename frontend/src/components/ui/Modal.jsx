@@ -28,25 +28,25 @@ export default function Modal({ open, onClose, title, description, children, siz
       aria-label={title}
     >
       <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px]"
+        className="animate-backdrop-fade absolute inset-0 bg-black/55 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`animate-fade-in relative w-full ${widthClass} overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-elevated`}
+        className={`animate-modal-in relative w-full ${widthClass} overflow-hidden rounded-xl border border-line-strong bg-surface shadow-panel`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight text-ink">{title}</h2>
             {description && (
-              <p className="mt-1 text-sm text-slate-500">{description}</p>
+              <p className="mt-0.5 text-[13px] text-ink-muted">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>

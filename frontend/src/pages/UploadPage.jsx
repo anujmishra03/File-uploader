@@ -127,14 +127,10 @@ export default function UploadPage() {
           />
 
           {isBusy && (
-            <div className="card-base mt-4 p-4">
+            <div className="card-base animate-fade-in mt-4 p-4">
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm font-medium text-slate-800">
-                  {phase === 'uploading' ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-brand-600" />
-                  ) : (
-                    <Loader2 className="h-4 w-4 animate-spin text-brand-600" />
-                  )}
+                <div className="flex items-center gap-2 text-sm font-medium text-ink">
+                  <Loader2 className="h-4 w-4 animate-spin text-accent" />
                   <span>
                     {phase === 'uploading'
                       ? 'Uploading to server...'
@@ -142,20 +138,22 @@ export default function UploadPage() {
                   </span>
                 </div>
                 {phase === 'uploading' && (
-                  <span className="text-xs font-medium text-slate-500">{progress}%</span>
+                  <span className="tabular-nums text-xs font-medium text-ink-muted">
+                    {progress}%
+                  </span>
                 )}
               </div>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle">
                 {phase === 'uploading' ? (
                   <div
-                    className="h-full rounded-full bg-brand-600 transition-all duration-200"
+                    className="h-full rounded-full bg-accent transition-all duration-200"
                     style={{ width: `${progress}%` }}
                   />
                 ) : (
-                  <div className="h-full w-1/3 animate-pulse rounded-full bg-brand-500" />
+                  <div className="h-full w-1/3 animate-pulse rounded-full bg-accent" />
                 )}
               </div>
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-ink-muted">
                 {phase === 'processing'
                   ? 'Validating file content and uploading to Cloudinary. This may take a moment.'
                   : 'Please keep this tab open until the upload finishes.'}
@@ -167,13 +165,13 @@ export default function UploadPage() {
             (isRateLimited ? (
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+                className="animate-fade-in mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200"
               >
-                <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                 <div>
                   <p className="font-medium">Upload limit reached</p>
                   <p className="mt-0.5">{uploadError}</p>
-                  <p className="mt-1 text-xs text-amber-800">
+                  <p className="mt-1 text-xs opacity-85">
                     {retryAfterText
                       ? `Your upload quota resets in ${retryAfterText}. Listing, viewing, and downloading files remain available.`
                       : 'Listing, viewing, and downloading files remain available while you wait for your quota to reset.'}
@@ -183,7 +181,7 @@ export default function UploadPage() {
             ) : (
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+                className="animate-fade-in mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-300"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <div>
@@ -194,23 +192,23 @@ export default function UploadPage() {
             ))}
 
           {uploaded && (
-            <div className="card-base mt-4 border-emerald-200 bg-emerald-50/40 p-5">
+            <div className="card-base animate-fade-in mt-4 border-emerald-500/30 bg-emerald-500/5 p-5">
               <div className="flex items-start gap-3.5">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-emerald-900">
+                  <p className="text-sm font-semibold text-ink">
                     File uploaded successfully
                   </p>
-                  <p className="mt-0.5 text-sm text-emerald-800">
+                  <p className="mt-0.5 text-sm text-ink-secondary">
                     {uploaded.originalName} is now available in My Files.
                   </p>
-                  <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+                  <div className="mt-4 flex items-center gap-3 rounded-lg border border-line bg-surface p-3">
                     <FileIcon file={uploaded} showThumbnail />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-slate-900">
+                      <p className="truncate text-sm font-medium text-ink">
                         {uploaded.originalName}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-0.5 tabular-nums text-xs text-ink-muted">
                         {formatBytes(uploaded.size)} · Uploaded{' '}
                         {formatDate(uploaded.createdAt)}
                       </p>
@@ -250,24 +248,24 @@ export default function UploadPage() {
         {/* Side info */}
         <aside className="space-y-4">
           <div className="card-base p-5">
-            <h2 className="text-sm font-semibold text-slate-900">Upload guidelines</h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+            <h2 className="text-sm font-semibold text-ink">Upload guidelines</h2>
+            <ul className="mt-4 space-y-3 text-[13px] text-ink-secondary">
               <li className="flex items-start justify-between gap-3">
                 <span>Allowed formats</span>
-                <span className="font-medium text-slate-900">PNG, JPG, JPEG, PDF</span>
+                <span className="font-medium text-ink">PNG, JPG, JPEG, PDF</span>
               </li>
               <li className="flex items-start justify-between gap-3">
                 <span>Maximum size</span>
-                <span className="font-medium text-slate-900">5 MB</span>
+                <span className="tabular-nums font-medium text-ink">5 MB</span>
               </li>
               <li className="flex items-start justify-between gap-3">
                 <span>Files per upload</span>
-                <span className="font-medium text-slate-900">1</span>
+                <span className="tabular-nums font-medium text-ink">1</span>
               </li>
             </ul>
-            <div className="mt-4 border-t border-slate-100 pt-4">
+            <div className="mt-4 border-t border-line pt-4">
               <Badge tone="brand">Server-side signature check</Badge>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                 The API inspects the actual file bytes and verifies that the
                 extension and MIME type match the detected format. Renamed or
                 spoofed files are rejected.
@@ -276,8 +274,8 @@ export default function UploadPage() {
           </div>
 
           <div className="card-base p-5">
-            <h2 className="text-sm font-semibold text-slate-900">Good to know</h2>
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+            <h2 className="text-sm font-semibold text-ink">Good to know</h2>
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
               Uploads are limited to 100 per 24 hours per account, separate from
               listing and downloads. Avoid re-submitting the same upload while it is
               still processing.

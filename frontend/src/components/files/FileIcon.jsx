@@ -10,11 +10,28 @@ export function getFileFormat(file) {
 }
 
 export function formatTone(format) {
-  if (format === 'pdf') return { icon: FileText, bg: 'bg-rose-50', text: 'text-rose-600', badge: 'rose' };
-  if (['png', 'jpg', 'jpeg'].includes(format)) {
-    return { icon: ImageIcon, bg: 'bg-brand-50', text: 'text-brand-600', badge: 'brand' };
+  if (format === 'pdf') {
+    return {
+      icon: FileText,
+      bg: 'bg-rose-500/10',
+      text: 'text-rose-600 dark:text-rose-400',
+      badge: 'rose',
+    };
   }
-  return { icon: FileIconLucide, bg: 'bg-slate-100', text: 'text-slate-600', badge: 'neutral' };
+  if (['png', 'jpg', 'jpeg'].includes(format)) {
+    return {
+      icon: ImageIcon,
+      bg: 'bg-accent/10',
+      text: 'text-accent',
+      badge: 'brand',
+    };
+  }
+  return {
+    icon: FileIconLucide,
+    bg: 'bg-surface-subtle',
+    text: 'text-ink-secondary',
+    badge: 'neutral',
+  };
 }
 
 export default function FileIcon({ file, showThumbnail = false, size = 'md' }) {
@@ -28,12 +45,12 @@ export default function FileIcon({ file, showThumbnail = false, size = 'md' }) {
     setImageFailed(false);
   }, [file?.url]);
 
-  const boxSize = size === 'lg' ? 'h-14 w-14 rounded-xl' : 'h-10 w-10 rounded-lg';
-  const iconSize = size === 'lg' ? 'h-6 w-6' : 'h-[18px] w-[18px]';
+  const boxSize = size === 'lg' ? 'h-14 w-14 rounded-xl' : 'h-9 w-9 rounded-lg';
+  const iconSize = size === 'lg' ? 'h-6 w-6' : 'h-[17px] w-[17px]';
 
   if (showThumbnail && isImage && !imageFailed && file?.url) {
     return (
-      <div className={`${boxSize} shrink-0 overflow-hidden border border-slate-200 bg-slate-50`}>
+      <div className={`${boxSize} shrink-0 overflow-hidden border border-line bg-surface-subtle`}>
         <img
           src={file.url}
           alt=""
@@ -46,8 +63,8 @@ export default function FileIcon({ file, showThumbnail = false, size = 'md' }) {
   }
 
   return (
-    <div className={`${boxSize} ${tone.bg} ${tone.text} flex shrink-0 items-center justify-center`}>
-      <Icon className={iconSize} strokeWidth={1.9} />
+    <div className={`${boxSize} ${tone.bg} ${tone.text} flex shrink-0 items-center justify-center border border-transparent`}>
+      <Icon className={iconSize} strokeWidth={1.85} />
     </div>
   );
 }
@@ -56,9 +73,8 @@ export function FileTypeBadge({ file }) {
   const format = getFileFormat(file);
   const tone = formatTone(format);
   return (
-    <span className={`inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold uppercase ${tone.bg} ${tone.text}`}>
+    <span className={`inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide ${tone.bg} ${tone.text}`}>
       {format || 'FILE'}
     </span>
   );
 }
-

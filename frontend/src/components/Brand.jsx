@@ -3,14 +3,24 @@ import { ShieldCheck } from 'lucide-react';
 
 export default function Brand({ to = '/', compact = false, light = false }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-2.5 group">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm transition-transform group-hover:scale-[1.03]">
-        <ShieldCheck className="h-5 w-5" strokeWidth={2.2} />
+    <Link to={to} className="group inline-flex items-center gap-2.5">
+      <span
+        className={`relative flex h-8 w-8 items-center justify-center rounded-lg border shadow-sm transition-transform duration-200 group-hover:scale-[1.03] ${
+          light
+            ? 'border-white/15 bg-white/10 text-white backdrop-blur-sm'
+            : 'border-accent/20 bg-accent text-white'
+        }`}
+      >
+        <ShieldCheck className="h-[17px] w-[17px]" strokeWidth={2.2} />
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border border-surface bg-crimson-500"
+        />
       </span>
       {!compact && (
         <span
-          className={`text-[17px] font-semibold tracking-tight ${
-            light ? 'text-white' : 'text-slate-900'
+          className={`text-[15px] font-semibold tracking-tight ${
+            light ? 'text-white' : 'text-ink'
           }`}
         >
           Vaultly

@@ -9,10 +9,10 @@ export default function Pagination({ currentPage, totalPages, totalFiles, onPage
   for (let page = start; page <= end; page += 1) pages.push(page);
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row">
-      <p className="text-xs text-slate-500">
-        Page <span className="font-medium text-slate-700">{currentPage}</span> of{' '}
-        <span className="font-medium text-slate-700">{totalPages}</span> ·{' '}
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-line px-5 py-3.5 sm:flex-row">
+      <p className="tabular-nums text-xs text-ink-muted">
+        Page <span className="font-medium text-ink">{currentPage}</span> of{' '}
+        <span className="font-medium text-ink">{totalPages}</span> ·{' '}
         {totalFiles} {totalFiles === 1 ? 'file' : 'files'}
       </p>
       <div className="flex items-center gap-1.5">
@@ -21,7 +21,7 @@ export default function Pagination({ currentPage, totalPages, totalFiles, onPage
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
           aria-label="Previous page"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -31,10 +31,10 @@ export default function Pagination({ currentPage, totalPages, totalFiles, onPage
             type="button"
             onClick={() => onPageChange(page)}
             aria-current={page === currentPage ? 'page' : undefined}
-            className={`inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-medium transition-colors ${
+            className={`inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 tabular-nums text-xs font-medium transition-colors ${
               page === currentPage
-                ? 'bg-brand-600 text-white'
-                : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'bg-accent text-white'
+                : 'border border-line bg-surface text-ink-secondary hover:bg-surface-subtle hover:text-ink'
             }`}
           >
             {page}
@@ -45,7 +45,7 @@ export default function Pagination({ currentPage, totalPages, totalFiles, onPage
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
           aria-label="Next page"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronRight className="h-4 w-4" />
         </button>

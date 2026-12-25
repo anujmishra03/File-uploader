@@ -79,11 +79,11 @@ export default function LoginPage() {
       title="Sign in to Vaultly"
       subtitle="Enter your credentials to access your private file workspace."
       footer={
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-[13px] text-ink-secondary">
           New here?{' '}
           <Link
             to="/register"
-            className="font-semibold text-brand-600 hover:text-brand-700"
+            className="font-semibold text-accent transition-colors hover:text-accent-hover"
           >
             Create an account
           </Link>
@@ -91,15 +91,15 @@ export default function LoginPage() {
       }
     >
       {sessionExpired && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm text-amber-800">
-          <Clock3 className="mt-0.5 h-4 w-4 shrink-0" />
+        <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-sm text-amber-800 dark:text-amber-200">
+          <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <span>Your session has expired or is no longer valid. Please sign in again.</span>
         </div>
       )}
 
       {wasRegistered && !formError && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-800">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+        <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-3 text-sm text-emerald-800 dark:text-emerald-200">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>Account created. Sign in to open your workspace.</span>
         </div>
       )}
@@ -108,13 +108,13 @@ export default function LoginPage() {
         (isRateLimited ? (
           <div
             role="alert"
-            className="mb-5 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm text-amber-900"
+            className="mb-5 flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-sm text-amber-800 dark:text-amber-200"
           >
-            <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <div>
               <p className="font-semibold">Rate limit reached</p>
               <p className="mt-0.5">{formError}</p>
-              <p className="mt-1 text-xs text-amber-800">
+              <p className="mt-1 text-xs opacity-85">
                 Avoid retrying repeatedly
                 {retryAfterMinutes
                   ? ` and wait about ${retryAfterMinutes} minute${retryAfterMinutes === 1 ? '' : 's'} before trying again.`
@@ -125,7 +125,7 @@ export default function LoginPage() {
         ) : (
           <div
             role="alert"
-            className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700"
+            className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3.5 py-3 text-sm text-rose-700 dark:text-rose-300"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{formError}</span>
@@ -164,7 +164,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setShowPassword((current) => !current)}
-            className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-800"
+            className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
           >
             {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
             {showPassword ? 'Hide password' : 'Show password'}

@@ -52,7 +52,7 @@ export function ToastProvider({ children }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:bottom-6 sm:right-6 sm:px-0"
+        className="pointer-events-none fixed right-4 top-20 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:right-6 sm:px-0"
       >
         {toasts.map((item) => {
           const Icon =
@@ -63,24 +63,24 @@ export function ToastProvider({ children }) {
                 : Info;
           const iconColor =
             item.type === 'success'
-              ? 'text-emerald-600'
+              ? 'text-emerald-600 dark:text-emerald-400'
               : item.type === 'error'
-                ? 'text-rose-600'
-                : 'text-brand-600';
+                ? 'text-rose-600 dark:text-rose-400'
+                : 'text-accent';
 
           return (
             <div
               key={item.id}
               role="status"
-              className="pointer-events-auto animate-fade-in flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-elevated"
+              className="pointer-events-auto animate-fade-in flex items-start gap-3 rounded-xl border border-line-strong bg-surface p-4 shadow-elevated"
             >
               <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${iconColor}`} />
               <div className="min-w-0 flex-1">
                 {item.title && (
-                  <p className="text-sm font-semibold text-slate-900">{item.title}</p>
+                  <p className="text-sm font-semibold text-ink">{item.title}</p>
                 )}
                 {item.message && (
-                  <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{item.message}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-ink-secondary">{item.message}</p>
                 )}
                 {item.action && (
                   <button
@@ -89,7 +89,7 @@ export function ToastProvider({ children }) {
                       item.action.onClick?.();
                       dismiss(item.id);
                     }}
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-accent-hover"
                   >
                     {item.action.label}
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@ export function ToastProvider({ children }) {
                 type="button"
                 onClick={() => dismiss(item.id)}
                 aria-label="Dismiss notification"
-                className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-md p-1 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>

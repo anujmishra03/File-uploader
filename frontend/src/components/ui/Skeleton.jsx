@@ -1,10 +1,10 @@
 export function Skeleton({ className = '' }) {
-  return <div className={`animate-pulse rounded-md bg-slate-200/70 ${className}`} />;
+  return <div className={`animate-pulse rounded-md bg-surface-subtle ${className}`} />;
 }
 
 export function TableSkeleton({ rows = 5 }) {
   return (
-    <div className="card-base divide-y divide-slate-100">
+    <div className="card-base divide-y divide-line">
       {Array.from({ length: rows }).map((_, index) => (
         <div key={index} className="flex items-center gap-4 px-5 py-4">
           <Skeleton className="h-10 w-10 shrink-0 rounded-lg" />
@@ -24,9 +24,9 @@ export function TableSkeleton({ rows = 5 }) {
 export function StatSkeleton() {
   return (
     <div className="card-base p-5">
-      <Skeleton className="h-3.5 w-24" />
-      <Skeleton className="mt-4 h-8 w-16" />
-      <Skeleton className="mt-3 h-3 w-32" />
+      <Skeleton className="h-3 w-24" />
+      <Skeleton className="mt-4 h-7 w-16" />
+      <Skeleton className="mt-3 h-2.5 w-32" />
     </div>
   );
 }

@@ -1,15 +1,16 @@
 const styles = {
-  neutral: 'bg-slate-100 text-slate-600 border-slate-200/80',
-  brand: 'bg-brand-50 text-brand-700 border-brand-100',
-  green: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-  rose: 'bg-rose-50 text-rose-700 border-rose-100',
-  amber: 'bg-amber-50 text-amber-700 border-amber-100',
+  neutral: 'bg-surface-subtle text-ink-secondary border-line',
+  brand: 'bg-accent/10 text-accent border-accent/20',
+  green:
+    'bg-emerald-500/10 text-emerald-700 border-emerald-500/20 dark:text-emerald-300',
+  rose: 'bg-rose-500/10 text-rose-700 border-rose-500/20 dark:text-rose-300',
+  amber: 'bg-amber-500/10 text-amber-800 border-amber-500/25 dark:text-amber-300',
 };
 
 export default function Badge({ children, tone = 'neutral', className = '' }) {
   return (
     <span
-      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${styles[tone]} ${className}`}
+      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium tracking-wide ${styles[tone]} ${className}`}
     >
       {children}
     </span>
